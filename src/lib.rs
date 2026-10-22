@@ -299,6 +299,7 @@ impl MMIO for SoC {
     fn devinfo(self) -> u32 {
         match self {
             Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x00f00000,
+            Self::MT6575 | Self::MT6577 => 0xF8000000,
             _ => 0x08000000, // XXX: not confirmed for 6577
         }
     }
@@ -356,7 +357,7 @@ impl MMIO for SoC {
             | Self::MT6893
             | Self::MT8188
             | Self::MT8696 => 0x10007000,
-            Self::MT6575 | Self::MT6577 => 0xc0000000, // XXX: not confirmed
+            Self::MT6575 | Self::MT6577 => 0xc0000000,
             Self::MT6735 | Self::MT6753 => 0x10212000,
             Self::MT6799 => 0x10211000,
             Self::MT6835
@@ -401,7 +402,7 @@ impl MMIO for SoC {
             | Self::MT6989
             | Self::MT8188
             | Self::MT8696 => Some(nz(0x10008000)),
-            Self::MT6575 | Self::MT6577 => Some(nz(0xc1002000)), // XXX: not confirmed
+            Self::MT6575 | Self::MT6577 => Some(nz(0xc1002000)),
             Self::MT6735 | Self::MT6753 | Self::MT6799 => Some(nz(0x10004000)),
             Self::MT6855
             | Self::MT6878
@@ -418,7 +419,7 @@ impl MMIO for SoC {
     fn efuse(self) -> u32 {
         match self {
             Self::MT6570 | Self::MT6572 | Self::MT6580 => 0x10009000,
-            Self::MT6575 | Self::MT6577 => 0xc1019000, // XXX: not confirmed
+            Self::MT6575 | Self::MT6577 => 0xc1019000,
             Self::MT6582 => todo!(),
             Self::MT6595 | Self::MT6753 | Self::MT6755 | Self::MT6757 | Self::MT6797 => 0x10206000,
             Self::MT6735 | Self::MT6761 | Self::MT6765 => 0x11c50000,
@@ -500,7 +501,7 @@ impl MMIO for SoC {
     fn uart0(self) -> u32 {
         match self {
             Self::MT6570 | Self::MT6572 | Self::MT6580 => 0x11005000,
-            Self::MT6575 | Self::MT6577 => 0xffffff00, // XXX: not confirmed
+            Self::MT6575 | Self::MT6577 => 0xc1009000, // XXX: not confirmed
             Self::MT6582
             | Self::MT6595
             | Self::MT6735
