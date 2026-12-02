@@ -1200,6 +1200,8 @@ impl Memory for SoC {
             // BUG: 0x2000000~0x2001000 is unusable
             Self::MT6572 => 0x2001000..0x2020000,
             Self::MT6595 => 0x2000000..0x2040000,
+            Self::MT6768 | Self::MT6771 | Self::MT6789 => 0x00200000..0x00280000,
+            Self::MT6835 | Self::MT6878 => 0x02000000..0x02100000,
             _ => todo!(),
         }
     }
