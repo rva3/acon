@@ -150,7 +150,7 @@ impl SoC {
             Self::MT6985 => "MT6985/MT6985W/CZA/MT6985W/TCZA",
             Self::MT6989 => "MT6989/MT6989W/CZA/MT6989W/TCZA/MT6989T_e/MT8796/MT8796W/CNZA",
             Self::MT6991 => {
-                "MT6991/MT6991Z/CZA/MT6991W/CZA/MT6991Z/TCZA/MT6991Z/TCZB/MT6991Z/ECZB/MT8196"
+                "MT6991/MT6991Z/CZA/MT6991W/CZA/MT6991Z/TCZA/MT6991Z/TCZB/MT6991Z/ECZB/MT8196/MT8894"
             }
             Self::MT6993 => "MT6993/MT6993W/CZA",
             Self::MT6995 => "MT6995",
@@ -205,7 +205,7 @@ impl SoC {
             Self::MT6983 => Some("Dimensity 9000/9000+"),
             Self::MT6985 => Some("Dimensity 9200/9200+"),
             Self::MT6989 => Some("Dimensity 9300/9300+/9400e"),
-            Self::MT6991 => Some("Dimensity 9400/9400+/9500s"),
+            Self::MT6991 => Some("Dimensity 9400/9400+/9500s, Kompanio Ultra 910, Genio Pro 5100"),
             Self::MT6993 => Some("Dimensity 9500"),
             Self::MT6995 => Some("Dimensity 9600"),
         }
