@@ -51,6 +51,7 @@ pub enum SoC {
     MT6991 = 0x1357,
     MT6993 = 0x1471,
     MT6995 = 0x1529,
+    MT8195 = 0x930,
     MT8696 = 0x908,
 }
 
@@ -154,6 +155,7 @@ impl SoC {
             }
             Self::MT6993 => "MT6993/MT6993W/CZA",
             Self::MT6995 => "MT6995",
+            Self::MT8195 => "MT8195/MT8395",
             Self::MT8696 => "MT8696",
         }
     }
@@ -208,6 +210,7 @@ impl SoC {
             Self::MT6991 => Some("Dimensity 9400/9400+/9500s, Kompanio Ultra 910, Genio Pro 5100"),
             Self::MT6993 => Some("Dimensity 9500"),
             Self::MT6995 => Some("Dimensity 9600"),
+            Self::MT8195 => Some("Kompanio 1200, Genio 1200"),
         }
     }
 }
@@ -286,6 +289,7 @@ impl MMIO for SoC {
             | Self::MT6991
             | Self::MT6993
             | Self::MT6995
+            | Self::MT8195
             | Self::MT8696 => 0x00000000,
             Self::MT6572 | Self::MT6582 => 0x00400000,
             Self::MT6575 | Self::MT6577 => 0xffff0000,
@@ -349,6 +353,7 @@ impl MMIO for SoC {
             | Self::MT6877
             | Self::MT6885
             | Self::MT6893
+            | Self::MT8195
             | Self::MT8696 => 0x10007000,
             Self::MT6575 | Self::MT6577 => 0xc0000000, // XXX: not confirmed
             Self::MT6735 | Self::MT6753 => 0x10212000,
@@ -404,7 +409,12 @@ impl MMIO for SoC {
             | Self::MT6897
             | Self::MT6983
             | Self::MT6985 => Some(nz(0x1c008000)),
-            Self::MT6858 | Self::MT6899 | Self::MT6991 | Self::MT6993 | Self::MT6995 => None, // XXX: not found
+            Self::MT6858
+            | Self::MT6899
+            | Self::MT6991
+            | Self::MT6993
+            | Self::MT6995
+            | Self::MT8195 => None, // XXX: not found / systimer@0x10017000 on MT8195
         }
     }
 
@@ -439,6 +449,7 @@ impl MMIO for SoC {
             | Self::MT6855
             | Self::MT6873
             | Self::MT6893
+            | Self::MT8195
             | Self::MT8696 => 0x11c10000,
             Self::MT6858 => 0x11ea0000,
             Self::MT6886 => 0x11e30000,
@@ -475,6 +486,7 @@ impl MMIO for SoC {
             | Self::MT6879
             | Self::MT6885
             | Self::MT6893
+            | Self::MT8195
             | Self::MT8696 => 0x1000a000,
             Self::MT6575 | Self::MT6577 => 0xc101a000, // XXX: not confirmed
             Self::MT6735 | Self::MT6753 => 0x10008000,
@@ -524,6 +536,7 @@ impl MMIO for SoC {
             | Self::MT6985
             | Self::MT6989 => 0x11001000,
             Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x16000000,
+            Self::MT8195 => 0x11001100,
             Self::MT8696 => 0x11002400,
         }
     }
@@ -586,6 +599,7 @@ impl MMIO for SoC {
             0x1357 => Some(Self::MT6991),
             0x1471 => Some(Self::MT6993),
             0x1529 => Some(Self::MT6995),
+            0x930 => Some(Self::MT8195),
             0x908 => Some(Self::MT8696),
             _ => None,
         }
@@ -640,6 +654,7 @@ impl MMIO for SoC {
             0x1357 => Some(Self::MT6991),
             0x1471 => Some(Self::MT6993),
             0x1529 => Some(Self::MT6995),
+            0x8195 => Some(Self::MT8195),
             0x8696 => Some(Self::MT8696),
             _ => None,
         }
@@ -690,6 +705,7 @@ impl MMIO for SoC {
             Self::MT6877 => 0x6877,
             Self::MT6885 => 0x6885,
             Self::MT6893 => 0x6893,
+            Self::MT8195 => 0x8195,
             Self::MT8696 => 0x8696,
         }
     }
@@ -751,6 +767,7 @@ impl Memory for SoC {
             | Self::MT6983
             | Self::MT6985
             | Self::MT6989
+            | Self::MT8195
             | Self::MT8696 => 0x40000000,
             Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x80000000,
         }
