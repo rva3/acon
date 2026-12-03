@@ -425,7 +425,6 @@ impl MMIO for SoC {
             | Self::MT6771
             | Self::MT6785
             | Self::MT6799
-            | Self::MT6853
             | Self::MT6877
             | Self::MT6878
             | Self::MT6879
@@ -441,6 +440,7 @@ impl MMIO for SoC {
             | Self::MT6789
             | Self::MT6833
             | Self::MT6835
+            | Self::MT6853
             | Self::MT6855
             | Self::MT6873
             | Self::MT6893
