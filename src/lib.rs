@@ -3,31 +3,46 @@
 #![allow(clippy::unreadable_literal)]
 #![allow(clippy::doc_markdown)]
 
-use core::{fmt::Display, num::NonZeroU32, ops::Range};
+use core::fmt::Display;
+use core::num::NonZeroU32;
+use core::ops::Range;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(u16)]
 pub enum SoC {
+    MT0598 = 0x598,
+    MT2601 = 0x2601,
     MT6570 = 0x633,
+    MT6571 = 0x6571,
     MT6572 = 0x6572,
+    MT6573 = 0x6573,
     MT6575 = 0x6575,
     MT6577 = 0x6577,
     MT6580 = 0x6580,
     MT6582 = 0x6582,
+    MT6589 = 0x6583,
+    MT6592 = 0x6592,
     MT6595 = 0x6595,
     MT6735 = 0x321,
+    MT6737 = 0x335,
     MT6739 = 0x699,
+    MT6750 = 0x601,
+    MT6752 = 0x6752,
     MT6753 = 0x337,
     MT6755 = 0x326,
     MT6757 = 0x551,
+    MT6758 = 0x688,
+    MT6759 = 0x507,
     MT6761 = 0x717,
     MT6763 = 0x690,
     MT6765 = 0x766,
     MT6768 = 0x707,
     MT6771 = 0x788,
     MT6779 = 0x725,
+    MT6781 = 0x1066,
     MT6785 = 0x813,
     MT6789 = 0x1208,
+    MT6795 = 0x6795,
     MT6797 = 0x279,
     MT6799 = 0x562,
     MT6833 = 0x989,
@@ -51,7 +66,16 @@ pub enum SoC {
     MT6991 = 0x1357,
     MT6993 = 0x1471,
     MT6995 = 0x1529,
+    MT8127 = 0x8127,
+    MT8135 = 0x8135,
+    MT8163 = 0x8163,
+    MT8167 = 0x8167,
+    MT8168 = 0x8168,
+    MT8173 = 0x8172,
+    MT8176 = 0x8176,
     MT8188 = 0x8188,
+    MT8195 = 0x930,
+    MT8590 = 0x8590,
     MT8696 = 0x908,
 }
 
@@ -88,20 +112,31 @@ impl SoC {
     #[must_use]
     pub const fn segment_name(self) -> &'static str {
         match self {
+            Self::MT0598 => "MT0598/ELBRUS",
+            Self::MT2601 => "MT2601",
             Self::MT6570 => "MT6570",
+            Self::MT6571 => "MT6571",
             Self::MT6572 => "MT6572/MT6572M/MT6572A/MT6572W",
+            Self::MT6573 => "MT6573",
             Self::MT6575 => "MT6575",
             Self::MT6577 => "MT6577",
             Self::MT6580 => "MT6580/MT6580M/MT8321",
             Self::MT6582 => "MT6582",
+            Self::MT6589 => "MT6583/MT6589/MT6589M/MT6589T",
+            Self::MT6592 => "MT6592/MT6592M/MT8392",
             Self::MT6595 => "MT6595/MT6595M/MT6595T",
             Self::MT6735 => "MT6735/MT6735M/MT6735T/MT6735P/MT8735/MT8735A",
+            Self::MT6737 => "MT6737M/MT6735G",
             Self::MT6739 => "MT6739/MT6731/MT8765",
+            Self::MT6750 => "MT6750/MT6750T/MT6750S",
+            Self::MT6752 => "MT6752/MT6752M/MT6752T",
             Self::MT6753 => "MT6753",
             Self::MT6755 => {
                 "MT6755/MT6755M/MT6755T/MT6755S/MT6755V/B/MT6755V/C/MT6755V/W/MT6755V/WT/MT6755V/WM/MT6755V/WS/MT6755V/CU"
             }
             Self::MT6757 => "MT6757/MT6757CH/MT6757CD/MT6757V/W/MT6757V/C/MT6757V/CH/MT6757V/CW",
+            Self::MT6758 => "MT6758",
+            Self::MT6759 => "MT6759",
             Self::MT6761 => {
                 "MT6761/MT6761V/WE/MT6761V/WAB/MT6761V/WBB/MT3369/MT8766B/MT8761/AC8259/AC8257"
             }
@@ -114,10 +149,12 @@ impl SoC {
             }
             Self::MT6771 => "MT6771/MT6771T/MT6771V/CT/MT6771V/WT/MT8385/MT8183/MT8666/MT8788A",
             Self::MT6779 => "MT6779/MT6779V/CU/MT6779V/CV",
+            Self::MT6781 => "MT6781/MT6781V/CD",
             Self::MT6785 => "MT6785/MT6785V/CC/MT6785V/CD/MT8786",
             Self::MT6789 => {
                 "MT6789/MT6789G/MT6789U/MT6789V/CD/MT6789H/MT6789I/MT6789J/MT6789T/MT8781/MT8781V/CA/MT8781V/NA"
             }
+            Self::MT6795 => "MT6795/MT6795T/MT6795M",
             Self::MT6797 => "MT6797/MT6797X/MT6797T/MT6797M/MT6797V/W/MT6797V/C/MT6797V/X",
             Self::MT6799 => "MT6799/MT6799V/W/MT6799V/C/MT6799V/A",
             Self::MT6833 => "MT6833/MT6833G/MT6833V/ZA/MT6833V/NZA/MT6833P/MT6833GP/MT6833V/PNZA",
@@ -155,7 +192,16 @@ impl SoC {
             }
             Self::MT6993 => "MT6993/MT6993W/CZA",
             Self::MT6995 => "MT6995",
+            Self::MT8127 => "MT8127/MT3367/AC8227L",
+            Self::MT8135 => "MT8135",
+            Self::MT8163 => "MT8163/MT8163V/A/MT8163V/B",
+            Self::MT8167 => "MT8167/MT8516/MT8362",
+            Self::MT8168 => "MT8168/MT6357",
+            Self::MT8173 => "MT8173",
+            Self::MT8176 => "MT8176",
             Self::MT8188 => "MT8188/GV/J/V",
+            Self::MT8195 => "MT8195",
+            Self::MT8590 => "MT8590/MT7623/MT8521/MT7683",
             Self::MT8696 => "MT8696",
         }
     }
@@ -164,19 +210,38 @@ impl SoC {
     #[must_use]
     pub const fn marketing_name(self) -> Option<&'static str> {
         match self {
-            Self::MT6570
+            Self::MT0598
+            | Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
             | Self::MT6572
+            | Self::MT6573
             | Self::MT6575
             | Self::MT6577
             | Self::MT6580
             | Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
             | Self::MT6595
             | Self::MT6735
+            | Self::MT6737
             | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
             | Self::MT6753
+            | Self::MT6759
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8163
+            | Self::MT8167
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
+            | Self::MT8590
             | Self::MT8696 => None,
             Self::MT6755 => Some("Helio P10/P15/P18"),
             Self::MT6757 => Some("Helio P20/P25"),
+            Self::MT6758 => Some("Helio P30"),
             Self::MT6761 => Some("Helio A20/A22/A25/P22/G25"),
             Self::MT6763 => Some("Helio P23"),
             Self::MT6765 => Some("Helio P35/G35/G36/G37/G50"),
@@ -185,8 +250,10 @@ impl SoC {
             ),
             Self::MT6771 => Some("Helio P60/P70/G80, Kompanio 500, Genio 500"),
             Self::MT6779 => Some("Helio P90/P95"),
+            Self::MT6781 => Some("Helio G96"),
             Self::MT6785 => Some("Helio G90/G90T/G95"),
             Self::MT6789 => Some("Helio G99/G100/G200"),
+            Self::MT6795 => Some("Helio X10"),
             Self::MT6797 => Some("Helio X20/X23/X25/X27"),
             Self::MT6799 => Some("Helio X30"),
             Self::MT6833 => Some("Dimensity 700/810/6020/6080"),
@@ -211,6 +278,7 @@ impl SoC {
             Self::MT6993 => Some("Dimensity 9500"),
             Self::MT6995 => Some("Dimensity 9600"),
             Self::MT8188 => Some("MediaTek Kompanio 838"),
+            Self::MT8195 => Some("MediaTek Kompanio 1200"),
         }
     }
 }
@@ -250,22 +318,34 @@ pub const trait MMIO: Sized {
 impl MMIO for SoC {
     fn bootrom(self) -> u32 {
         match self {
-            Self::MT6570
+            Self::MT0598
+            | Self::MT6570
+            | Self::MT6571
             | Self::MT6580
+            | Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
             | Self::MT6595
             | Self::MT6735
+            | Self::MT6737
             | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
             | Self::MT6753
             | Self::MT6755
             | Self::MT6757
+            | Self::MT6758
+            | Self::MT6759
             | Self::MT6761
             | Self::MT6763
             | Self::MT6765
             | Self::MT6768
             | Self::MT6771
             | Self::MT6779
+            | Self::MT6781
             | Self::MT6785
             | Self::MT6789
+            | Self::MT6795
             | Self::MT6797
             | Self::MT6799
             | Self::MT6833
@@ -289,23 +369,35 @@ impl MMIO for SoC {
             | Self::MT6991
             | Self::MT6993
             | Self::MT6995
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8163
+            | Self::MT8167
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
             | Self::MT8188
+            | Self::MT8195
+            | Self::MT8590
             | Self::MT8696 => 0x00000000,
-            Self::MT6572 | Self::MT6582 => 0x00400000,
-            Self::MT6575 | Self::MT6577 => 0xffff0000,
+            Self::MT2601 | Self::MT6572 => 0x00400000,
+            Self::MT6573 => 0x48000000,
+            Self::MT6575 | Self::MT6577 => 0xFFFF0000,
         }
     }
 
     fn devinfo(self) -> u32 {
         match self {
-            Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x00f00000,
+            Self::MT6573 => 0x70026000,
             Self::MT6575 | Self::MT6577 => 0xF8000000,
-            _ => 0x08000000, // XXX: not confirmed for 6577
+            Self::MT6858 | Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x00F00000,
+            _ => 0x08000000,
         }
     }
 
     fn tzcc(self) -> Option<NonZeroU32> {
         match self {
+            Self::MT0598 => Some(nz(0x10390000)),
             Self::MT6739
             | Self::MT6761
             | Self::MT6763
@@ -313,6 +405,7 @@ impl MMIO for SoC {
             | Self::MT6768
             | Self::MT6771
             | Self::MT6779
+            | Self::MT6781
             | Self::MT6785
             | Self::MT6789
             | Self::MT6835
@@ -322,22 +415,29 @@ impl MMIO for SoC {
             | Self::MT6879
             | Self::MT6885
             | Self::MT6895
-            | Self::MT6983
-            | Self::MT8188 => Some(nz(0x10210000)),
+            | Self::MT6983 => Some(nz(0x10210000)),
+            Self::MT6758 => Some(nz(0x11240000)),
             Self::MT6799 => Some(nz(0x11B20000)),
-            Self::MT6886 => Some(nz(0x1c807000)),
+            Self::MT6886 | Self::MT6985 => Some(nz(0x1C807000)),
+            Self::MT6897 | Self::MT6989 => Some(nz(0x1040C000)),
             _ => None,
         }
     }
 
     fn toprgu(self) -> u32 {
         match self {
-            Self::MT6570
+            Self::MT0598 | Self::MT6758 | Self::MT6759 | Self::MT6799 => 0x10211000,
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
             | Self::MT6572
             | Self::MT6580
             | Self::MT6582
+            | Self::MT6592
             | Self::MT6595
             | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
             | Self::MT6755
             | Self::MT6757
             | Self::MT6761
@@ -346,8 +446,10 @@ impl MMIO for SoC {
             | Self::MT6768
             | Self::MT6771
             | Self::MT6779
+            | Self::MT6781
             | Self::MT6785
             | Self::MT6789
+            | Self::MT6795
             | Self::MT6797
             | Self::MT6833
             | Self::MT6853
@@ -355,32 +457,48 @@ impl MMIO for SoC {
             | Self::MT6877
             | Self::MT6885
             | Self::MT6893
+            | Self::MT8127
+            | Self::MT8163
+            | Self::MT8167
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
             | Self::MT8188
+            | Self::MT8195
+            | Self::MT8590
             | Self::MT8696 => 0x10007000,
-            Self::MT6575 | Self::MT6577 => 0xc0000000,
-            Self::MT6735 | Self::MT6753 => 0x10212000,
-            Self::MT6799 => 0x10211000,
+            Self::MT6573 => 0x70025000,
+            Self::MT6575 | Self::MT6577 => 0xC0000000,
+            Self::MT6589 | Self::MT8135 => 0x10000000,
+            Self::MT6735 | Self::MT6737 | Self::MT6753 => 0x10212000,
             Self::MT6835
             | Self::MT6855
             | Self::MT6879
             | Self::MT6886
             | Self::MT6895
             | Self::MT6983
-            | Self::MT6985 => 0x1c007000,
-            Self::MT6858 | Self::MT6878 | Self::MT6897 => 0x1c00a000,
-            Self::MT6899 | Self::MT6989 => 0x1c00b000,
-            Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x1c010000,
+            | Self::MT6985 => 0x1C007000,
+            Self::MT6858 | Self::MT6878 | Self::MT6897 => 0x1C00A000,
+            Self::MT6899 | Self::MT6989 => 0x1C00B000,
+            Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x1C010000,
         }
     }
 
     fn apxgpt(self) -> Option<NonZeroU32> {
         match self {
-            Self::MT6570
+            Self::MT0598 | Self::MT6758 | Self::MT6759 | Self::MT6799 => Some(nz(0x10040000)),
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
             | Self::MT6572
             | Self::MT6580
             | Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
             | Self::MT6595
             | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
             | Self::MT6755
             | Self::MT6757
             | Self::MT6761
@@ -389,93 +507,137 @@ impl MMIO for SoC {
             | Self::MT6768
             | Self::MT6771
             | Self::MT6779
+            | Self::MT6781
             | Self::MT6785
             | Self::MT6789
+            | Self::MT6795
             | Self::MT6797
             | Self::MT6833
-            | Self::MT6835
             | Self::MT6853
+            | Self::MT6855
             | Self::MT6873
             | Self::MT6877
+            | Self::MT6879
             | Self::MT6885
             | Self::MT6893
-            | Self::MT6989
-            | Self::MT8188
-            | Self::MT8696 => Some(nz(0x10008000)),
-            Self::MT6575 | Self::MT6577 => Some(nz(0xc1002000)),
-            Self::MT6735 | Self::MT6753 | Self::MT6799 => Some(nz(0x10004000)),
-            Self::MT6855
-            | Self::MT6878
-            | Self::MT6879
-            | Self::MT6886
-            | Self::MT6895
-            | Self::MT6897
             | Self::MT6983
-            | Self::MT6985 => Some(nz(0x1c008000)),
-            Self::MT6858 | Self::MT6899 | Self::MT6991 | Self::MT6993 | Self::MT6995 => None, // XXX: not found
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8163
+            | Self::MT8167
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
+            | Self::MT8188
+            | Self::MT8195
+            | Self::MT8590
+            | Self::MT8696 => Some(nz(0x10008000)),
+            Self::MT6573 => Some(nz(0x7002C000)),
+            Self::MT6575 | Self::MT6577 => Some(nz(0xC1002000)),
+            Self::MT6735 | Self::MT6737 | Self::MT6753 => Some(nz(0x10004000)),
+            Self::MT6835 | Self::MT6886 | Self::MT6895 | Self::MT6985 => Some(nz(0x1C008000)),
+            Self::MT6858 | Self::MT6989 => Some(nz(0x1C012000)),
+            Self::MT6878 | Self::MT6897 => Some(nz(0x1C00B000)),
+            Self::MT6899 | Self::MT6991 | Self::MT6993 | Self::MT6995 => None, // XXX: not found
         }
     }
 
     fn efuse(self) -> u32 {
         match self {
-            Self::MT6570 | Self::MT6572 | Self::MT6580 => 0x10009000,
-            Self::MT6575 | Self::MT6577 => 0xc1019000,
-            Self::MT6582 => todo!(),
-            Self::MT6595 | Self::MT6753 | Self::MT6755 | Self::MT6757 | Self::MT6797 => 0x10206000,
-            Self::MT6735 | Self::MT6761 | Self::MT6765 => 0x11c50000,
-            Self::MT6739 => 0x11c00000,
+            Self::MT0598
+            | Self::MT6582
+            | Self::MT6592
+            | Self::MT6595
+            | Self::MT6735
+            | Self::MT6737
+            | Self::MT6750
+            | Self::MT6752
+            | Self::MT6753
+            | Self::MT6755
+            | Self::MT6757
+            | Self::MT6759
+            | Self::MT6795
+            | Self::MT6797
+            | Self::MT8127
+            | Self::MT8163
+            | Self::MT8173
+            | Self::MT8176
+            | Self::MT8590 => 0x10206000,
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
+            | Self::MT6572
+            | Self::MT6580
+            | Self::MT6589
+            | Self::MT8135
+            | Self::MT8167 => 0x10009000,
+            Self::MT6573 => 0x70024000,
+            Self::MT6575 | Self::MT6577 => 0xC1019000,
+            Self::MT6739 => 0x11C00000,
+            Self::MT6758 => 0x10450000,
+            Self::MT6761 | Self::MT6765 | Self::MT8168 => 0x11C50000,
             Self::MT6763
             | Self::MT6771
-            | Self::MT6785
-            | Self::MT6789
             | Self::MT6799
-            | Self::MT6853
             | Self::MT6877
             | Self::MT6878
             | Self::MT6879
-            | Self::MT6885
             | Self::MT6895
-            | Self::MT6897
             | Self::MT6899
-            | Self::MT6983
-            | Self::MT6985
-            | Self::MT6989 => 0x11f10000,
-            Self::MT6768 => 0x11ce0000,
+            | Self::MT6989 => 0x11F10000,
+            Self::MT6768 => 0x11CE0000,
             Self::MT6779
+            | Self::MT6785
+            | Self::MT6789
             | Self::MT6833
             | Self::MT6835
+            | Self::MT6853
             | Self::MT6855
             | Self::MT6873
+            | Self::MT6885
             | Self::MT6893
-            | Self::MT8188
-            | Self::MT8696 => 0x11c10000,
-            Self::MT6858 => 0x11ea0000,
-            Self::MT6886 => 0x11e30000,
+            | Self::MT8195
+            | Self::MT8696 => 0x11C10000,
+            Self::MT6781 => 0x11CB0000,
+            Self::MT6858 => 0x11EA0000,
+            Self::MT6886 => 0x11E30000,
+            Self::MT6897 | Self::MT6985 => 0x11E80000,
+            Self::MT6983 => 0x11EE0000,
             Self::MT6991 => 0x13260000,
             Self::MT6993 | Self::MT6995 => 0x10160000,
+            Self::MT8188 => 0x11F20000,
         }
     }
 
     fn hacc(self) -> u32 {
         match self {
-            Self::MT6570
-            | Self::MT6580
+            Self::MT0598 | Self::MT6758 | Self::MT6799 => 0x10080000,
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
             | Self::MT6572
+            | Self::MT6580
             | Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
             | Self::MT6595
             | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
             | Self::MT6755
             | Self::MT6757
+            | Self::MT6759
             | Self::MT6761
             | Self::MT6763
             | Self::MT6765
             | Self::MT6768
             | Self::MT6771
             | Self::MT6779
+            | Self::MT6781
             | Self::MT6785
             | Self::MT6789
+            | Self::MT6795
             | Self::MT6797
-            | Self::MT6799
             | Self::MT6833
             | Self::MT6835
             | Self::MT6853
@@ -483,29 +645,50 @@ impl MMIO for SoC {
             | Self::MT6877
             | Self::MT6885
             | Self::MT6893
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8163
+            | Self::MT8167
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
             | Self::MT8188
-            | Self::MT8696 => 0x1000a000,
-            Self::MT6575 | Self::MT6577 => 0xc101a000, // XXX: not confirmed
-            Self::MT6735 | Self::MT6753 => 0x10008000,
+            | Self::MT8195
+            | Self::MT8590
+            | Self::MT8696 => 0x1000A000,
+            Self::MT6573 => 0x7002A000,
+            Self::MT6575 | Self::MT6577 => 0xC101A000,
+            Self::MT6735 | Self::MT6737 | Self::MT6753 => 0x10008000,
             Self::MT6855
             | Self::MT6879
             | Self::MT6886
             | Self::MT6895
             | Self::MT6983
-            | Self::MT6985 => 0x1c009000,
-            Self::MT6858 | Self::MT6878 | Self::MT6897 | Self::MT6899 | Self::MT6989 => 0x1040e000,
-            Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x1800e000,
+            | Self::MT6985 => 0x1C009000,
+            Self::MT6858 | Self::MT6878 | Self::MT6897 | Self::MT6899 | Self::MT6989 => 0x1040E000,
+            Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x1800E000,
         }
     }
 
     fn uart0(self) -> u32 {
         match self {
-            Self::MT6570 | Self::MT6572 | Self::MT6580 => 0x11005000,
-            Self::MT6575 | Self::MT6577 => 0xc1009000, // XXX: not confirmed
+            Self::MT0598 | Self::MT6758 | Self::MT6759 | Self::MT6799 => 0x11020000,
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
+            | Self::MT6572
+            | Self::MT6580
+            | Self::MT8167 => 0x11005000,
+            Self::MT6573 => 0x70003000,
+            Self::MT6575 | Self::MT6577 => 0xC1009000,
             Self::MT6582
+            | Self::MT6592
             | Self::MT6595
             | Self::MT6735
+            | Self::MT6737
             | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
             | Self::MT6753
             | Self::MT6755
             | Self::MT6757
@@ -515,16 +698,24 @@ impl MMIO for SoC {
             | Self::MT6768
             | Self::MT6771
             | Self::MT6779
+            | Self::MT6781
             | Self::MT6785
             | Self::MT6789
+            | Self::MT6795
             | Self::MT6797
-            | Self::MT6799
             | Self::MT6833
             | Self::MT6853
             | Self::MT6873
             | Self::MT6877
             | Self::MT6885
-            | Self::MT6893 => 0x11002000,
+            | Self::MT6893
+            | Self::MT8127
+            | Self::MT8163
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
+            | Self::MT8590 => 0x11002000,
+            Self::MT6589 | Self::MT8135 => 0x11006000,
             Self::MT6835
             | Self::MT6855
             | Self::MT6858
@@ -538,7 +729,7 @@ impl MMIO for SoC {
             | Self::MT6985
             | Self::MT6989 => 0x11001000,
             Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x16000000,
-            Self::MT8188 => 0x11001100,
+            Self::MT8188 | Self::MT8195 => 0x11001100,
             Self::MT8696 => 0x11002400,
         }
     }
@@ -566,6 +757,7 @@ impl MMIO for SoC {
             0x6582 => Some(Self::MT6582),
             0x6595 => Some(Self::MT6595),
             0x321 => Some(Self::MT6735),
+            0x335 => Some(Self::MT6737),
             0x699 => Some(Self::MT6739),
             0x337 => Some(Self::MT6753),
             0x326 => Some(Self::MT6755),
@@ -601,8 +793,29 @@ impl MMIO for SoC {
             0x1357 => Some(Self::MT6991),
             0x1471 => Some(Self::MT6993),
             0x1529 => Some(Self::MT6995),
+            0x8163 => Some(Self::MT8163),
+            0x8172 => Some(Self::MT8173),
             0x8188 => Some(Self::MT8188),
+            0x8590 => Some(Self::MT8590),
             0x908 => Some(Self::MT8696),
+            0x2601 => Some(Self::MT2601),
+            0x6571 => Some(Self::MT6571),
+            0x6573 => Some(Self::MT6573),
+            0x6583 => Some(Self::MT6589),
+            0x6592 => Some(Self::MT6592),
+            0x6752 => Some(Self::MT6752),
+            0x6795 => Some(Self::MT6795),
+            0x8127 => Some(Self::MT8127),
+            0x8135 => Some(Self::MT8135),
+            0x598 => Some(Self::MT0598),
+            0x601 => Some(Self::MT6750),
+            0x688 => Some(Self::MT6758),
+            0x507 => Some(Self::MT6759),
+            0x1066 => Some(Self::MT6781),
+            0x8167 => Some(Self::MT8167),
+            0x8168 => Some(Self::MT8168),
+            0x8176 => Some(Self::MT8176),
+            0x930 => Some(Self::MT8195),
             _ => None,
         }
     }
@@ -656,21 +869,47 @@ impl MMIO for SoC {
             0x1357 => Some(Self::MT6991),
             0x1471 => Some(Self::MT6993),
             0x1529 => Some(Self::MT6995),
+            0x8163 => Some(Self::MT8163),
+            0x8173 => Some(Self::MT8173),
             0x8188 => Some(Self::MT8188),
+            0x8590 => Some(Self::MT8590),
             0x8696 => Some(Self::MT8696),
+            0x2601 => Some(Self::MT2601),
+            0x6571 => Some(Self::MT6571),
+            0x6573 => Some(Self::MT6573),
+            0x6583 => Some(Self::MT6589),
+            0x6592 => Some(Self::MT6592),
+            0x6752 => Some(Self::MT6752),
+            0x6795 => Some(Self::MT6795),
+            0x8127 => Some(Self::MT8127),
+            0x8135 => Some(Self::MT8135),
+            0x598 => Some(Self::MT0598),
+            0x6758 => Some(Self::MT6758),
+            0x6781 => Some(Self::MT6781),
+            0x8167 => Some(Self::MT8167),
+            0x8168 => Some(Self::MT8168),
+            0x8195 => Some(Self::MT8195),
             _ => None,
         }
     }
 
     fn to_dacode(self) -> u16 {
         match self {
-            Self::MT6572
+            Self::MT0598
+            | Self::MT2601
+            | Self::MT6571
+            | Self::MT6572
+            | Self::MT6573
             | Self::MT6575
             | Self::MT6577
             | Self::MT6580
             | Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
             | Self::MT6595
+            | Self::MT6752
             | Self::MT6789
+            | Self::MT6795
             | Self::MT6835
             | Self::MT6855
             | Self::MT6858
@@ -686,19 +925,27 @@ impl MMIO for SoC {
             | Self::MT6991
             | Self::MT6993
             | Self::MT6995
-            | Self::MT8188 => self.to_hwcode(),
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8163
+            | Self::MT8167
+            | Self::MT8168
+            | Self::MT8188
+            | Self::MT8590 => self.to_hwcode(),
             Self::MT6570 => 0x6570,
-            Self::MT6735 => 0x6735,
+            Self::MT6735 | Self::MT6737 => 0x6735,
             Self::MT6739 => 0x6739,
+            Self::MT6750 | Self::MT6755 => 0x6755,
             Self::MT6753 => 0x6753,
-            Self::MT6755 => 0x6755,
             Self::MT6757 => 0x6757,
+            Self::MT6758 | Self::MT6759 => 0x6758,
             Self::MT6761 => 0x6761,
             Self::MT6763 => 0x6763,
             Self::MT6765 => 0x6765,
             Self::MT6768 => 0x6768,
             Self::MT6771 => 0x6771,
             Self::MT6779 => 0x6779,
+            Self::MT6781 => 0x6781,
             Self::MT6785 => 0x6785,
             Self::MT6797 => 0x6797,
             Self::MT6799 => 0x6799,
@@ -708,6 +955,8 @@ impl MMIO for SoC {
             Self::MT6877 => 0x6877,
             Self::MT6885 => 0x6885,
             Self::MT6893 => 0x6893,
+            Self::MT8173 | Self::MT8176 => 0x8173,
+            Self::MT8195 => 0x8195,
             Self::MT8696 => 0x8696,
         }
     }
@@ -733,22 +982,28 @@ impl Memory for SoC {
 
     fn dram_start(self) -> u32 {
         match self {
-            Self::MT6570 | Self::MT6572 | Self::MT6580 | Self::MT6582 => 0x80000000,
-            Self::MT6575 | Self::MT6577 => 0x00000000,
-            Self::MT6595
+            Self::MT0598
+            | Self::MT6595
             | Self::MT6735
+            | Self::MT6737
             | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
             | Self::MT6753
             | Self::MT6755
             | Self::MT6757
+            | Self::MT6758
+            | Self::MT6759
             | Self::MT6761
             | Self::MT6763
             | Self::MT6765
             | Self::MT6768
             | Self::MT6771
             | Self::MT6779
+            | Self::MT6781
             | Self::MT6785
             | Self::MT6789
+            | Self::MT6795
             | Self::MT6797
             | Self::MT6799
             | Self::MT6833
@@ -769,9 +1024,29 @@ impl Memory for SoC {
             | Self::MT6983
             | Self::MT6985
             | Self::MT6989
+            | Self::MT8163
+            | Self::MT8167
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
             | Self::MT8188
+            | Self::MT8195
             | Self::MT8696 => 0x40000000,
-            Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x80000000,
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
+            | Self::MT6572
+            | Self::MT6580
+            | Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
+            | Self::MT6991
+            | Self::MT6993
+            | Self::MT6995
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8590 => 0x80000000,
+            Self::MT6573 | Self::MT6575 | Self::MT6577 => 0x00000000,
         }
     }
 }
@@ -786,7 +1061,7 @@ impl BootROM for SoC {
     fn usbdl_put_data(self) -> u32 {
         let base = self.bootrom();
         match self {
-            Self::MT6572 => (base + 0xba4a) | 1,
+            Self::MT2601 | Self::MT6572 => (base + 0xBA4A) | 1,
             _ => todo!(),
         }
     }
@@ -794,7 +1069,7 @@ impl BootROM for SoC {
     fn usbdl_get_data(self) -> u32 {
         let base = self.bootrom();
         match self {
-            Self::MT6572 => (base + 0xb9c4) | 1,
+            Self::MT2601 | Self::MT6572 => (base + 0xB9C4) | 1,
             _ => todo!(),
         }
     }
