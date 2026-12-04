@@ -304,6 +304,16 @@ pub const trait MMIO: Sized {
     /// get SSR (Scalable Security Root) MMIO address
     fn ssr(self) -> Option<NonZeroU32>;
 
+    /// get MSDC0 MMIO address
+    fn msdc0(self) -> u32;
+    /// get MSDC1 MMIO address
+    fn msdc1(self) -> u32;
+
+    /// get UFSHCI MMIO address
+    fn ufshci(self) -> Option<NonZeroU32>;
+    /// get UFSPHY MMIO address
+    fn ufsphy(self) -> Option<NonZeroU32>;
+
     /// get SoC from the hwcode
     fn try_from_hwcode(hwcode: u16) -> Option<Self>;
     /// get hwcode for the SoC
@@ -743,6 +753,202 @@ impl MMIO for SoC {
             | Self::MT6985
             | Self::MT6989 => Some(nz(0x10400000)),
             Self::MT6991 | Self::MT6993 | Self::MT6995 => Some(nz(0x18000000)),
+            _ => None,
+        }
+    }
+
+    fn msdc0(self) -> u32 {
+        match self {
+            Self::MT0598
+            | Self::MT6799
+            | Self::MT6858
+            | Self::MT6886
+            | Self::MT6897
+            | Self::MT6899
+            | Self::MT6985
+            | Self::MT6989 => 0x11240000,
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
+            | Self::MT6572
+            | Self::MT6580
+            | Self::MT8167 => 0x11120000,
+            Self::MT6573 => 0x7000E000,
+            Self::MT6575 | Self::MT6577 => 0xC1220000,
+            Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
+            | Self::MT6595
+            | Self::MT6735
+            | Self::MT6737
+            | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
+            | Self::MT6753
+            | Self::MT6755
+            | Self::MT6757
+            | Self::MT6761
+            | Self::MT6763
+            | Self::MT6765
+            | Self::MT6768
+            | Self::MT6771
+            | Self::MT6779
+            | Self::MT6781
+            | Self::MT6785
+            | Self::MT6789
+            | Self::MT6795
+            | Self::MT6797
+            | Self::MT6833
+            | Self::MT6835
+            | Self::MT6853
+            | Self::MT6855
+            | Self::MT6877
+            | Self::MT6878
+            | Self::MT6879
+            | Self::MT6885
+            | Self::MT6893
+            | Self::MT6895
+            | Self::MT6983
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8163
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
+            | Self::MT8188
+            | Self::MT8195
+            | Self::MT8590
+            | Self::MT8696 => 0x11230000,
+            Self::MT6758 | Self::MT6759 => 0x11840000,
+            Self::MT6873 => 0x11F60000,
+            Self::MT6991 | Self::MT6993 => 0x16310000,
+            Self::MT6995 => 0x16340000,
+        }
+    }
+
+    fn msdc1(self) -> u32 {
+        match self {
+            Self::MT0598 | Self::MT6799 => 0x11250000,
+            Self::MT2601
+            | Self::MT6570
+            | Self::MT6571
+            | Self::MT6572
+            | Self::MT6580
+            | Self::MT8167 => 0x11130000,
+            Self::MT6573 => 0x7000F000,
+            Self::MT6575 | Self::MT6577 => 0xC1230000,
+            Self::MT6582
+            | Self::MT6589
+            | Self::MT6592
+            | Self::MT6595
+            | Self::MT6735
+            | Self::MT6737
+            | Self::MT6739
+            | Self::MT6750
+            | Self::MT6752
+            | Self::MT6753
+            | Self::MT6755
+            | Self::MT6757
+            | Self::MT6761
+            | Self::MT6763
+            | Self::MT6765
+            | Self::MT6768
+            | Self::MT6771
+            | Self::MT6779
+            | Self::MT6781
+            | Self::MT6785
+            | Self::MT6789
+            | Self::MT6795
+            | Self::MT6797
+            | Self::MT6833
+            | Self::MT6835
+            | Self::MT6853
+            | Self::MT6855
+            | Self::MT6858
+            | Self::MT6877
+            | Self::MT6878
+            | Self::MT6879
+            | Self::MT6885
+            | Self::MT6886
+            | Self::MT6893
+            | Self::MT6895
+            | Self::MT6897
+            | Self::MT6899
+            | Self::MT6983
+            | Self::MT6985
+            | Self::MT6989
+            | Self::MT8127
+            | Self::MT8135
+            | Self::MT8163
+            | Self::MT8168
+            | Self::MT8173
+            | Self::MT8176
+            | Self::MT8188
+            | Self::MT8195
+            | Self::MT8590
+            | Self::MT8696 => 0x11240000,
+            Self::MT6758 | Self::MT6759 => 0x11850000,
+            Self::MT6873 => 0x11F70000,
+            Self::MT6991 | Self::MT6993 | Self::MT6995 => 0x16310000,
+        }
+    }
+
+    fn ufshci(self) -> Option<NonZeroU32> {
+        match self {
+            Self::MT6739 | Self::MT6799 => Some(nz(0x11290000)),
+            Self::MT6771
+            | Self::MT6779
+            | Self::MT6785
+            | Self::MT6789
+            | Self::MT6833
+            | Self::MT6853
+            | Self::MT6873
+            | Self::MT6877
+            | Self::MT6885
+            | Self::MT6893 => Some(nz(0x11270000)),
+            Self::MT6835
+            | Self::MT6855
+            | Self::MT6858
+            | Self::MT6878
+            | Self::MT6879
+            | Self::MT6886
+            | Self::MT6895
+            | Self::MT6897
+            | Self::MT6899
+            | Self::MT6983
+            | Self::MT6985
+            | Self::MT6989 => Some(nz(0x112B0000)),
+            Self::MT6991 | Self::MT6993 | Self::MT6995 => Some(nz(0x16810000)),
+            _ => None,
+        }
+    }
+
+    fn ufsphy(self) -> Option<NonZeroU32> {
+        match self {
+            Self::MT6739 | Self::MT6799 => Some(nz(0x11D20000)),
+            Self::MT6771
+            | Self::MT6779
+            | Self::MT6785
+            | Self::MT6789
+            | Self::MT6833
+            | Self::MT6853
+            | Self::MT6873
+            | Self::MT6877
+            | Self::MT6885
+            | Self::MT6893 => Some(nz(0x11FA0000)),
+            Self::MT6835
+            | Self::MT6855
+            | Self::MT6858
+            | Self::MT6878
+            | Self::MT6879
+            | Self::MT6886
+            | Self::MT6895
+            | Self::MT6897
+            | Self::MT6899
+            | Self::MT6983
+            | Self::MT6985
+            | Self::MT6989 => Some(nz(0x112A0000)),
+            Self::MT6991 | Self::MT6993 | Self::MT6995 => Some(nz(0x16800000)),
             _ => None,
         }
     }
