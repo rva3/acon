@@ -202,7 +202,7 @@ impl SoC {
             Self::MT8176 => "MT8176",
             Self::MT8188 => "MT8188/GV/J/V",
             Self::MT8189 => "MT8189/MT8371/MT8391",
-            Self::MT8195 => "MT8195",
+            Self::MT8195 => "MT8195/MT8395",
             Self::MT8590 => "MT8590/MT7623/MT8521/MT7683",
             Self::MT8696 => "MT8696",
         }
@@ -281,7 +281,7 @@ impl SoC {
             Self::MT6995 => Some("Dimensity 9600"),
             Self::MT8188 => Some("Kompanio 838"),
             Self::MT8189 => Some("Kompanio 540, Genio 520/720"),
-            Self::MT8195 => Some("Kompanio 1200"),
+            Self::MT8195 => Some("Kompanio 1200, Genio 1200"),
         }
     }
 }
