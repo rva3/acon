@@ -208,7 +208,7 @@ impl SoC {
         }
     }
 
-    /// get SoC marketing name
+    /// get SoC marketing name (without leading "MediaTek " prefix, which `Display` prepends)
     #[must_use]
     pub const fn marketing_name(self) -> Option<&'static str> {
         match self {
@@ -279,9 +279,9 @@ impl SoC {
             Self::MT6991 => Some("Dimensity 9400/9400+/9500s, Kompanio Ultra 910, Genio Pro 5100"),
             Self::MT6993 => Some("Dimensity 9500"),
             Self::MT6995 => Some("Dimensity 9600"),
-            Self::MT8188 => Some("MediaTek Kompanio 838"),
+            Self::MT8188 => Some("Kompanio 838"),
             Self::MT8189 => Some("Kompanio 540, Genio 520/720"),
-            Self::MT8195 => Some("MediaTek Kompanio 1200"),
+            Self::MT8195 => Some("Kompanio 1200"),
         }
     }
 }
