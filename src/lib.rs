@@ -528,7 +528,6 @@ impl MMIO for SoC {
             | Self::MT6797
             | Self::MT6833
             | Self::MT6853
-            | Self::MT6855
             | Self::MT6873
             | Self::MT6877
             | Self::MT6879
@@ -549,7 +548,11 @@ impl MMIO for SoC {
             Self::MT6573 => Some(nz(0x7002C000)),
             Self::MT6575 | Self::MT6577 => Some(nz(0xC1002000)),
             Self::MT6735 | Self::MT6737 | Self::MT6753 => Some(nz(0x10004000)),
-            Self::MT6835 | Self::MT6886 | Self::MT6895 | Self::MT6985 => Some(nz(0x1C008000)),
+            Self::MT6835
+            | Self::MT6855
+            | Self::MT6886
+            | Self::MT6895
+            | Self::MT6985 => Some(nz(0x1C008000)),
             Self::MT6858 | Self::MT6989 => Some(nz(0x1C012000)),
             Self::MT6878 | Self::MT6897 => Some(nz(0x1C00B000)),
             Self::MT6899
